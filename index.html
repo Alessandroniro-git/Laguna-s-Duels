@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#b4a2e6">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Laguna Quest</title>
-<meta name="claude:search" content="Un piccolo gioco di esplorazione dall'alto in pixel art, in stile console portatile, da giocare sul telefono. Guidi Andrea, una ragazza dai lunghi capelli scuri, per un paese castigliano ispirato a Laguna de Duero, con piazza, chiesa con le cicogne, laguna tra i pini e fiume, con una croce direzionale sullo schermo, parli con gli abitanti coi tasti A o B e corri tenendo premuto B. Vista dall'alto con tetti, condomini, ombre e auto che passano; parlando con gli abitanti si scopre un segreto che porta a un combattimento a turni con un tizio travestito da ragno, autoproclamato Protettore del Lago, come un gioco di ruolo retrò per console portatili.">
+<meta name="claude:search" content="Un pequeño juego de exploración en pixel art para el móvil (en español). Un piccolo gioco di esplorazione dall'alto in pixel art, in stile console portatile, da giocare sul telefono. Guidi Andrea, una ragazza dai lunghi capelli scuri, per un paese castigliano ispirato a Laguna de Duero, con piazza, chiesa con le cicogne, laguna tra i pini e fiume, con una croce direzionale sullo schermo, parli con gli abitanti coi tasti A o B e corri tenendo premuto B. Vista dall'alto con tetti, condomini, ombre e auto che passano; parlando con gli abitanti si scopre un segreto che porta a un combattimento a turni con un tizio travestito da ragno, autoproclamato Protettore del Lago, come un gioco di ruolo retrò per console portatili.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
@@ -93,16 +93,16 @@ canvas.fight{filter:saturate(.92)}
     <div class="label" id="devlabel">Laguna <b>Quest</b></div>
   </div>
   <div class="controls">
-    <div class="dpad" id="dpad" aria-label="Croce direzionale">
+    <div class="dpad" id="dpad" aria-label="Cruceta">
       <i class="h"></i><i class="v"></i><i class="c"></i>
       <b class="up">▲</b><b class="down">▼</b><b class="left">◀</b><b class="right">▶</b>
     </div>
     <div class="ab">
-      <button class="btn a" id="bA" aria-label="A: parla e interagisci"><span>A</span></button>
-      <button class="btn b" id="bB" aria-label="B: tieni premuto per correre"><span>B</span></button>
+      <button class="btn a" id="bA" aria-label="A: hablar e interactuar"><span>A</span></button>
+      <button class="btn b" id="bB" aria-label="B: mantén pulsado para correr"><span>B</span></button>
     </div>
   </div>
-  <div class="hint">A o B per parlare · tieni premuto B per correre</div>
+  <div class="hint">A o B para hablar · mantén B para correr</div>
 </div>
 
 <script>
@@ -189,10 +189,10 @@ PARKED.forEach(([x, y]) => { O[y][x] = 'v'; O[y + 1][x] = 'v'; });
 const SIGNS = {
   '10,7': ['Iglesia de Nuestra Señora de la Asunción.'],
   '35,14': ['Plaza Mayor'],
-  '45,39': ['La Laguna.', 'Per favore, non date il pane alle anatre!'],
-  '10,41': ['Parque.', 'Attenzione: erba alta!'],
-  '23,45': ['Ponte sul Duero.', 'Chiuso per lavori. Torna più avanti!'],
-  '35,29': ['Colegio: cortile.', 'Vietato giocare a calcio contro i vetri!']
+  '45,39': ['La Laguna.', '¡Por favor, no deis pan a los patos!'],
+  '10,41': ['Parque.', '¡Cuidado: hierba alta!'],
+  '23,45': ['Puente sobre el Duero.', 'Cerrado por obras. ¡Vuelva más adelante!'],
+  '35,29': ['Colegio: patio.', '¡Prohibido jugar al fútbol contra los cristales!']
 };
 Object.keys(SIGNS).forEach(k => { const [x, y] = k.split(',').map(Number); O[y][x] = 'S'; });
 for (let y = 2; y < 46; y++) for (let x = 1; x < W - 1; x++) {
@@ -606,26 +606,26 @@ const player = mk({ x: 3, y: 14, kind: 'girl', name: 'Andrea', hair: '#2a1f33', 
 
 const npcs = [
   mk({ x: 11, y: 8, name: 'Doña Rosario', kind: 'person', style: 'bun', hair: '#c9c4bf', skin: '#ecc9ae', top: '#7a5a7a', legs: '#4a4658', skirt: true, shoe: '#3a3036', glasses: true,
-       talks: [['¡Hola, Andrea!', 'Hai visto le cicogne sul campanile?'], ['Le cicogne hanno il nido sul campanile da trent\'anni.', 'E non pagano neanche l\'IBI. Beate loro.'], ['Mio nipote dice che fa l\'influencer.', 'Io lo chiamo disoccupato con la lampada ad anello.'], ['Domenica c\'è festa in piazza.', '¡No faltes!'], ['Il prete dice che la messa dura un\'ora.', 'Il prete dice tante cose.']] }),
+       talks: [['¡Hola, Andrea!', '¿Has visto las cigüeñas del campanario?'], ['Las cigüeñas llevan treinta años anidando en el campanario.', 'Y ni siquiera pagan el IBI. Qué suerte tienen.'], ['Mi nieto dice que es influencer.', 'Yo lo llamo parado con aro de luz.'], ['El domingo hay fiesta en la plaza.', '¡No faltes!'], ['El cura dice que la misa dura una hora.', 'El cura dice muchas cosas.']] }),
   mk({ x: 29, y: 10, name: 'Chema', kind: 'person', style: 'short', hair: '#3a2a22', skin: '#e2b896', top: '#3f6b4a', legs: '#4d6a92', shoe: '#e6e2d8', wander: true,
-       talks: [['¡Buenas, Andrea!', 'Che bella giornata in Plaza Mayor!'], ['Sto lanciando una startup.', 'Un\'app che ti dice quale bar è aperto. Sono tutti aperti. Ma con l\'app.'], ['Faccio il giro della fontana per i miei video.', 'Ventidue giri, zero like.'], ['Corri con B, che si fa prima!']] }),
+       talks: [['¡Buenas, Andrea!', '¡Qué día tan bueno hace en la Plaza Mayor!'], ['Estoy montando una startup.', 'Una app que te dice qué bar está abierto. Están todos abiertos. Pero con la app.'], ['Doy vueltas a la fuente para mis vídeos.', 'Veintidós vueltas, cero likes.'], ['¡Corre con B, que se llega antes!']] }),
   mk({ x: 48, y: 10, name: 'Manolo', kind: 'person', style: 'bald', hair: '#8a8580', skin: '#e8c2a2', top: '#efeae0', legs: '#2f2a33', shoe: '#2f2a33', apron: true, mustache: true,
-       talks: [['¡Bienvenida, Andrea!', 'Una cioccolata calda con churros?'], ['Il segreto dei churros?', 'Tanto zucchero e un medico di famiglia comprensivo.'], ['Il caffè è aumentato di nuovo.', 'Colpa dell\'inflazione. E del mio motorino nuovo.'], ['Il pane della panadería qui accanto è ancora caldo!'], ['Ho messo il Wi-Fi gratis nel bar.', 'La password è "consumazione obbligatoria".']] }),
+       talks: [['¡Bienvenida, Andrea!', '¿Un chocolate con churros?'], ['¿El secreto de los churros?', 'Mucho azúcar y un médico de cabecera comprensivo.'], ['El café ha vuelto a subir.', 'Culpa de la inflación. Y de mi moto nueva.'], ['¡El pan de la panadería de al lado aún está caliente!'], ['He puesto wifi gratis en el bar.', 'La contraseña es "consumición obligatoria".']] }),
   mk({ x: 49, y: 40, dir: 'right', name: 'Paco', kind: 'person', style: 'cap', hair: '#6b5a4a', cap: '#3f5a7a', skin: '#d9a982', top: '#6b7a4a', legs: '#6e5a44', shoe: '#3a3036', mustache: true, fishing: true,
-       talks: [['La Laguna è tranquilla oggi.', 'Anche i pesci dormono.'], ['Vengo qui per rilassarmi.', 'Mia moglie pensa che sia al lavoro. Non dirglielo.'], ['Le anatre mi rubano sempre l\'esca.', 'Ho fatto denuncia in Ayuntamiento. Mi hanno dato il numero 4.721.'], ['Zzz... eh? Non dormivo!'], ['Il pesce più grande che ho preso? Questo lungo così.', 'Era una scarpa. Ma di marca.']] }),
+       talks: [['La Laguna está tranquila hoy.', 'Hasta los peces duermen.'], ['Vengo aquí a relajarme.', 'Mi mujer cree que estoy trabajando. No se lo digas.'], ['Los patos siempre me roban el cebo.', 'Puse una denuncia en el Ayuntamiento. Me dieron el número 4.721.'], ['Zzz... ¿eh? ¡No estaba dormido!'], ['¿El pez más grande que he pescado? Así de largo.', 'Era un zapato. Pero de marca.']] }),
   mk({ x: 11, y: 43, name: 'Lucía', kind: 'person', style: 'pony', hair: '#8a5a32', skin: '#f0cdb2', top: '#c9783a', legs: '#3f3a4a', shoe: '#e6e2d8', wander: true,
-       talks: [['Nell\'erba alta qualcosa si muove...', 'Sarà un gatto?'], ['Abito nei condomini vicino al parcheggio.', 'L\'affitto costa come un castello. Ma il castello ha l\'ascensore.'], ['Il Duero è proprio lì sotto.', 'Il ponte però è chiuso. Lavori in corso dal 2019.']] }),
+       talks: [['Algo se mueve en la hierba alta...', '¿Será un gato?'], ['Vivo en los pisos de al lado del aparcamiento.', 'El alquiler cuesta como un castillo. Pero el castillo tiene ascensor.'], ['El Duero está ahí mismo, abajo.', 'Pero el puente está cerrado. En obras desde 2019.']] }),
   mk({ x: 28, y: 27, name: 'Kiko', kind: 'person', style: 'short', hair: '#1f1a1a', skin: '#c99a78', top: '#3f6488', legs: '#5a5658', shoe: '#c8463a', wander: true, kid: true,
-       talks: [['Ciao! Oggi a scuola abbiamo fatto ginnastica!'], ['Al polideportivo ho segnato tre gol!', '...Va bene, uno. Su rigore. A porta vuota.'], ['Da grande voglio fare lo youtuber.', 'O il pescatore come Paco. Lui non lavora mai.']] }),
+       talks: [['¡Hola! ¡Hoy en el cole hemos tenido gimnasia!'], ['¡En el polideportivo he metido tres goles!', '...Vale, uno. De penalti. A puerta vacía.'], ['De mayor quiero ser youtuber.', 'O pescador como Paco. Él nunca trabaja.']] }),
   mk({ x: 50, y: 25, name: 'Pili', kind: 'person', style: 'long', hair: '#5a3a2a', skin: '#ecc5a6', top: '#a8393f', legs: '#3a5275', shoe: '#2f2a33', bag: true,
-       talks: [['Vado a fare la spesa al super.', 'Pane, latte e... churros!'], ['Al super ci sono le offerte del giorno.', 'Prendi tre, paghi tre. Ma con l\'adesivo giallo.'], ['Qui le auto parcheggiano tutte storte.', 'La mia no: la mia è in diagonale per scelta artistica.']] }),
+       talks: [['Voy a hacer la compra al súper.', 'Pan, leche y... ¡churros!'], ['En el súper hay ofertas del día.', 'Llévate tres, paga tres. Pero con la pegatina amarilla.'], ['Aquí todos aparcan torcido.', 'El mío no: el mío está en diagonal por decisión artística.']] }),
   mk({ x: 16, y: 13, name: 'Cala', kind: 'dog', fur: '#c99a5b', furD: '#9c7442', belly: '#f1e6d0', wander: true,
-       talks: [['Ciao! Ehm, volevo dire... woof!']] }),
+       talks: [['¡Hola! Ehm, quería decir... ¡guau!']] }),
   mk({ x: 37, y: 10, dir: 'left', name: 'Johan', kind: 'person', wander: true, style: 'cap', hair: '#1f1a1a', cap: '#c8463a', skin: '#b98a68', top: '#efeae0', legs: '#3a3a44', shoe: '#efeae0', chain: true,
        talks: [['Que lo que, mami.'], ['Pero no me han avisado de que aquí pasan bombones tan sabrosos.'], ['Ay mamacita, que me voy a enamorar.', 'Vente pa\' mi barrio, que quiero un dulcesito esta noche.']] }),
   mk({ x: 22, y: 19, name: 'Rubén', kind: 'person', style: 'short', hair: '#5a3a26', skin: '#e0b08c', top: '#e8743a', legs: '#2f3a4a', shoe: '#efeae0', shorts: true, headband: '#3fa0c8',
        route: [[41, 19], [41, 31], [22, 31], [22, 19]],
-       talks: [['Non posso fermarmi! Il cardiofrequenzimetro mi giudica.'], ['Dieci chilometri al giorno.', 'Se non li metto su Strava non valgono.'], ['Corro per smaltire i churros di Manolo.', 'Per ora vincono loro.'], ['Faccio il giro della scuola.', 'Quarto giro. O quinto. Ho perso il conto, come la dignità.']] })
+       talks: [['¡No puedo pararme! El pulsómetro me juzga.'], ['Diez kilómetros al día.', 'Si no los subo a Strava, no cuentan.'], ['Corro para bajar los churros de Manolo.', 'De momento ganan ellos.'], ['Doy vueltas al colegio.', 'Cuarta vuelta. O quinta. He perdido la cuenta, como la dignidad.']] })
 ];
 npcs.forEach(n => { n.home = { x: n.x, y: n.y }; n.wait = 1 + Math.random() * 2; n.ti = 0; n.homeDir = n.dir; });
 
@@ -974,29 +974,29 @@ function advanceDialog() {
 const quest = { stage: 0 };   // 0 inizio · 1 indizio di Rosario · 2 indizio di Paco · 3 churro · 4 Arañito sconfitto
 const QUEST = {
   'Doña Rosario': {
-    0: [['¡Hola, Andrea!', 'Di sera, dalla Laguna, qualcuno urla: «Sono il Protettore del Lago!»', 'Chiedi a Manolo, al bar oltre la piazza.', 'Lui sa tutto di tutti. Soprattutto quello che non dovrebbe.'], 1],
-    1: [['Il bar di Manolo è oltre la Plaza Mayor.', 'Segui la freccia!']],
-    4: [['Hai battuto quello vestito da ragno? ¡Qué valiente!']], 5: [['Hai battuto quello vestito da ragno? ¡Qué valiente!']]
+    0: [['¡Hola, Andrea!', 'Por las noches, desde la Laguna, alguien grita: «¡Soy el Protector del Lago!»', 'Pregúntale a Manolo, en el bar pasada la plaza.', 'Lo sabe todo de todos. Sobre todo lo que no debería.'], 1],
+    1: [['El bar de Manolo está pasada la Plaza Mayor.', '¡Sigue la flecha!']],
+    4: [['¿Has vencido al del disfraz de araña? ¡Qué valiente!']], 5: [['¿Has vencido al del disfraz de araña? ¡Qué valiente!']]
   },
   'Manolo': {
-    1: [['Il Protettore del Lago? Sarà quel ragazzo vestito da uomo ragno... fatto in casa.', 'Si fa chiamare El Arañito. Il costume se l\'è cucito sua nonna.', 'Va matto per i churros. Come metà del paese.', 'Tieni, il mio churro dorato. Offre la casa... per stavolta.', '★ Andrea riceve il Churro dorato!', 'Paco pesca sempre sul pontile: lui sa dove si nasconde.'], 2],
-    2: [['Paco è sul pontile della Laguna, giù a sud-est.']]
+    1: [['¿El Protector del Lago? Será ese chaval disfrazado de hombre araña... casero.', 'Se hace llamar El Arañito. El disfraz se lo cosió su abuela.', 'Le vuelven loco los churros. Como a medio pueblo.', 'Toma, mi churro dorado. Invita la casa... por esta vez.', '★ ¡Andrea recibe el Churro dorado!', 'Paco siempre pesca en el embarcadero: él sabe dónde se esconde.'], 2],
+    2: [['Paco está en el embarcadero de la Laguna, abajo al sureste.']]
   },
   'Paco': {
-    2: [['El Arañito? Mi ruba le esche e dice che «protegge il lago».', 'Si nasconde tra le canne, proprio qui accanto al pontile.', 'Fagli vedere il churro. Funziona anche con mio cognato.'], 3],
-    3: [['Le canne sono proprio lì, accanto al pontile!']],
-    4: [['Da quando hai battuto El Arañito le mie esche sono al sicuro. Il lago si protegge da solo.']], 5: [['Da quando hai battuto El Arañito le mie esche sono al sicuro. Il lago si protegge da solo.']]
+    2: [['¿El Arañito? Me roba el cebo y dice que «protege el lago».', 'Se esconde entre las cañas, aquí al lado del embarcadero.', 'Enséñale el churro. Funciona hasta con mi cuñado.'], 3],
+    3: [['¡Las cañas están ahí, al lado del embarcadero!']],
+    4: [['Desde que venciste a El Arañito mi cebo está a salvo. El lago se protege solito.']], 5: [['Desde que venciste a El Arañito mi cebo está a salvo. El lago se protege solito.']]
   },
-  'Lucía': { 3: [['Le canne della Laguna si muovono da sole...', 'Qualcuno ci si nasconde!']] }
+  'Lucía': { 3: [['Las cañas de la Laguna se mueven solas...', '¡Alguien se esconde ahí!']] }
 };
 /* obiettivo guidato: testo e punto da raggiungere per ogni tappa */
 const GOALS = [
-  { t: 'Parla con Doña Rosario, davanti alla chiesa', npc: 'Doña Rosario' },
-  { t: 'Vai al bar di Manolo, oltre la piazza', npc: 'Manolo' },
-  { t: 'Trova Paco sul pontile della Laguna', npc: 'Paco' },
-  { t: 'Cerca tra le canne accanto al pontile', tile: [48, 39] },
-  { t: 'Torna a casa e apri la porta con la chiave', tile: [3, 13] },
-  { t: 'Missione completata! Ora esplora il paese', done: true }
+  { t: 'Habla con Doña Rosario, delante de la iglesia', npc: 'Doña Rosario' },
+  { t: 'Ve al bar de Manolo, pasada la plaza', npc: 'Manolo' },
+  { t: 'Busca a Paco en el embarcadero de la Laguna', npc: 'Paco' },
+  { t: 'Busca entre las cañas junto al embarcadero', tile: [48, 39] },
+  { t: 'Vuelve a casa y abre la puerta con la llave', tile: [3, 13] },
+  { t: '¡Misión cumplida! Ahora explora el pueblo', done: true }
 ];
 const goalEl = document.getElementById('goal');
 let goalShown = -1, doneTimer = 0;
@@ -1051,14 +1051,14 @@ function pressA() {
   if (player.moving) return;
   const n = facingNpc(); if (n) return talkTo(n);
   const [fx, fy] = facing(), k = fx + ',' + fy;
-  if (SIGNS[k]) return say(SIGNS[k], 'Cartello');
+  if (SIGNS[k]) return say(SIGNS[k], 'Cartel');
   // solo ciò che serve alla missione: porta di casa e canne della Laguna
   const B = BLD[fy] && BLD[fy][fx];
   if (B && B.home && fx === B.door[0] && fy === B.door[1]) {
-    if (quest.stage >= 4) { quest.stage = 5; return say(['Hai la chiave di casa!', 'Click! La porta si apre...', '(Gli interni arriveranno in un prossimo passo!)']); }
-    return say(['Casa tua, ma è chiusa.', 'Dov\'è finita la chiave?']);
+    if (quest.stage >= 4) { quest.stage = 5; return say(['¡Tienes la llave de casa!', '¡Clic! La puerta se abre...', '(¡Los interiores llegarán pronto!)']); }
+    return say(['Tu casa, pero está cerrada.', '¿Dónde estará la llave?']);
   }
-  if (obj(fx, fy) === 'r' && quest.stage === 3) return say(['Le canne si muovono...', 'Andrea tira fuori il churro dorato...', '!!!'], null, null, startBattle);
+  if (obj(fx, fy) === 'r' && quest.stage === 3) return say(['Las cañas se mueven...', 'Andrea saca el churro dorado...', '!!!'], null, null, startBattle);
 }
 function pressB() {
   if (battle.on) return battleA();
@@ -1071,24 +1071,32 @@ function pressB() {
 const bt = document.getElementById('bt'), bmsg = document.getElementById('bmsg'), bmenu = document.getElementById('bmenu');
 const ehpEl = document.getElementById('ehp'), phpEl = document.getElementById('php'), phpT = document.getElementById('phpt');
 const MOVES = [
-  { name: 'Spintarella', info: 'Danno 6–8, non sbaglia mai' },
-  { name: 'Colpo di chioma', info: 'Danno 9–12, a volte manca' },
-  { name: 'Sguardo deciso', info: 'Dimezza i danni nemici per 2 turni' },
-  { name: 'Bocadillo', info: 'Recupera 12 PV' },
-  { name: 'Churro dorato', info: 'Il nemico salta un turno' }
+  { name: 'Chiste de niño malo', info: 'Daño 6–8, nunca falla' },
+  { name: 'Golpe de melena', info: 'Daño 9–12, a veces falla' },
+  { name: 'Insulto', info: 'Sus ataques hacen la mitad de daño 2 turnos' },
+  { name: 'Bocadillo', info: 'Recupera 12 PS' },
+  { name: 'Churro dorado', info: 'El enemigo pierde un turno' }
 ];
 let battle = { on: false };
 const fx = [];
 const addFx = (type, who) => fx.push({ type, who, t: 0 });
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-const INSULTI = ['«Con quella faccia fai innamorare di te solo i ciechi!»', '«Non mi guardare così, che ho appena mangiato!»', '«Ce l\'ho più lungo di te!!»'];
-const LATTINE = [['una birra calda', '#c9a23a'], ['un\'aranciata sgasata', '#e8843a'], ['un tè freddo alla pesca', '#e8b07a'], ['una bevanda energetica scaduta', '#3fa04a'], ['una gazzosa', '#b8d8e8'], ['un tinto de verano', '#a8323a']];
+const CHISTES = [
+  ['«Mamá, mamá, ¿la abuela es muy vieja?»', '«Calla y sigue cavando.»'],
+  ['«Mamá, mamá, en el cole me llaman despistado.»', '«Niño, tú no vives aquí.»'],
+  ['«Mamá, mamá, ¿qué es un vampiro?»', '«Calla y tómate la sopa, que se coagula.»'],
+  ['«Mamá, mamá, en el cole me llaman cabezón.»', '«No les hagas caso y ve a por diez kilos de patatas.»', '«¿Y dónde las meto?» «En la gorra.»']
+];
+const INSULTOS_ANDREA = ['«¡Ese disfraz te lo cosió tu abuela con los ojos cerrados!»', '«¡Tienes menos poderes que una tostadora desenchufada!»',
+  '«¡Hasta los patos de la laguna sienten vergüenza ajena!»', '«¿Protector del lago? ¡Si no sabes ni nadar!»'];
+const INSULTI = ['«¡Con esa cara solo enamoras a los ciegos!»', '«¡No me mires así, que acabo de comer!»', '«¡¡La tengo más larga que tú!!»'];
+const LATTINE = [['una cerveza caliente', '#c9a23a'], ['una naranjada sin gas', '#e8843a'], ['un té frío de melocotón', '#e8b07a'], ['una bebida energética caducada', '#3fa04a'], ['una gaseosa', '#b8d8e8'], ['un tinto de verano', '#a8323a']];
 function startBattle() {
   battle = { on: true, p: { hp: 30, max: 30 }, e: { hp: 22, max: 22, skip: false, lastIns: -1 }, weak: 0, snacks: 3, churro: true,
              ps: 30, es: 22, queue: [], then: null, phase: 'msg', sel: 0, eHit: 0, pHit: 0, flash: 0, intro: 1, can: '#c9a23a' };
   fx.length = 0;
   bt.classList.add('on'); cv.classList.add('fight'); bmenu.innerHTML = '';
-  msgs(['Dalle canne salta fuori un tizio in costume da ragno... cucito male!', 'El Arañito: «Alto là! Sono il Protettore del Lago!»', '«Quel churro è sotto sequestro!»'], menu);
+  msgs(['¡De las cañas sale un tío disfrazado de araña... mal cosido!', 'El Arañito: «¡Alto ahí! ¡Soy el Protector del Lago!»', '«¡Ese churro queda requisado!»'], menu);
 }
 function msgs(list, then) { battle.queue = list.slice(); battle.then = then; battle.phase = 'msg'; bmenu.classList.remove('on'); nextMsg(); }
 function nextMsg() {
@@ -1104,7 +1112,7 @@ function battleA() {
 }
 function menu() {
   battle.phase = 'menu';
-  bmsg.textContent = 'Cosa farà Andrea?';
+  bmsg.textContent = '¿Qué hará Andrea?';
   const labels = MOVES.map((m, i) => i === 3 ? `${m.name} ×${battle.snacks}` : i === 4 ? (battle.churro ? m.name : '—') : m.name);
   bmenu.innerHTML = labels.map((l, i) => `<button data-i="${i}" class="${i === battle.sel ? 'sel' : ''}" ${(i === 3 && !battle.snacks) || (i === 4 && !battle.churro) ? 'disabled' : ''}>${l}</button>`).join('');
   bmenu.classList.add('on');
@@ -1125,20 +1133,27 @@ function choose(i) {
   if ((i === 3 && !b.snacks) || (i === 4 && !b.churro)) return;
   bmenu.classList.remove('on');
   const hitE = (d, txt, kind) => { const nh = Math.max(0, e.hp - d); e.hp = nh; steps.push({ t: txt, f: () => { b.es = nh; b.eHit = 0.5; addFx(kind, 'e'); } }); };
-  if (i === 0 || i === 1) {
-    steps.push({ t: `Andrea usa ${MOVES[i].name}!`, f: () => addFx(i === 0 ? 'dash' : 'swirl', 'p') });
-    if (i === 1 && Math.random() < 0.15) steps.push('Mancato! El Arañito fa una capriola. Male.');
-    else { const d = i === 0 ? rnd(6, 8) : rnd(9, 12); hitE(d, `Colpito! El Arañito perde ${d} PV.`, i === 0 ? 'hit' : 'hair'); }
-  } else if (i === 2) { b.weak = 2; steps.push({ t: 'Andrea usa Sguardo deciso!', f: () => addFx('stare', 'e') }, 'Da sotto la maschera, El Arañito deglutisce.'); }
-  else if (i === 3) { b.snacks--; const nh = Math.min(b.p.max, b.p.hp + 12), g = nh - b.p.hp; b.p.hp = nh; steps.push('Andrea mangia un bocadillo!', { t: `Recupera ${g} PV. ¡Qué rico!`, f: () => { b.ps = nh; addFx('heal', 'p'); } }); }
-  else { b.churro = false; e.skip = true; steps.push({ t: 'Andrea lancia il Churro dorato!', f: () => addFx('churro', 'e') }, 'El Arañito si alza la maschera e se lo mangia. Protettore sì, ma prima la merenda.'); }
-  if (e.hp <= 0) return msgs([...steps, 'El Arañito: «Va bene, va bene! Mi ritiro...»', '«Questa chiave l\'avevo trovata io. Te la stavo... proteggendo.»', '★ Andrea ritrova la chiave di casa!'], () => endBattle(true));
+  if (i === 0) {                                   // Chiste de niño malo
+    const c = CHISTES[b.ci = ((b.ci ?? rnd(0, CHISTES.length - 1)) + 1) % CHISTES.length];
+    steps.push({ t: '¡Andrea cuenta un Chiste de niño malo!', f: () => addFx('dash', 'p') }, ...c.slice(0, -1), { t: c[c.length - 1], f: () => addFx('laugh', 'e') });
+    const d = rnd(6, 8); hitE(d, `¡El Arañito se parte de risa! Pierde ${d} PS.`, 'hit');
+  } else if (i === 1) {
+    steps.push({ t: '¡Andrea usa Golpe de melena!', f: () => addFx('swirl', 'p') });
+    if (Math.random() < 0.15) steps.push('¡Fallo! El Arañito hace una voltereta. Mal.');
+    else { const d = rnd(9, 12); hitE(d, `¡Golpe! El Arañito pierde ${d} PS.`, 'hair'); }
+  } else if (i === 2) {                            // Insulto
+    let k; do k = rnd(0, INSULTOS_ANDREA.length - 1); while (k === b.lastIns); b.lastIns = k;
+    b.weak = 2; steps.push({ t: '¡Andrea usa Insulto!', f: () => addFx('insult', 'p') }, INSULTOS_ANDREA[k], 'El Arañito se queda tocado: sus ataques harán menos daño.');
+  }
+  else if (i === 3) { b.snacks--; const nh = Math.min(b.p.max, b.p.hp + 12), g = nh - b.p.hp; b.p.hp = nh; steps.push('¡Andrea se come un bocadillo!', { t: `Recupera ${g} PS. ¡Qué rico!`, f: () => { b.ps = nh; addFx('heal', 'p'); } }); }
+  else { b.churro = false; e.skip = true; steps.push({ t: '¡Andrea lanza el Churro dorado!', f: () => addFx('churro', 'e') }, 'El Arañito se levanta la máscara y se lo come. Protector sí, pero primero la merienda.'); }
+  if (e.hp <= 0) return msgs([...steps, 'El Arañito: «¡Vale, vale! Me retiro...»', '«Esta llave la encontré yo. Te la estaba... protegiendo.»', '★ ¡Andrea recupera la llave de casa!'], () => endBattle(true));
   enemyTurn(steps);
-  msgs(steps, () => b.p.hp <= 0 ? msgs(['Andrea è stanchissima...', 'El Arañito fa una posa eroica e scappa. Inciampa nelle canne.'], () => endBattle(false)) : menu());
+  msgs(steps, () => b.p.hp <= 0 ? msgs(['Andrea está agotada...', 'El Arañito hace una pose heroica y huye. Tropieza con las cañas.'], () => endBattle(false)) : menu());
 }
 function enemyTurn(steps) {
   const b = battle, e = b.e;
-  if (e.skip) { e.skip = false; steps.push('El Arañito è ancora impegnato col churro. Salta il turno!'); return; }
+  if (e.skip) { e.skip = false; steps.push('El Arañito sigue liado con el churro. ¡Pierde el turno!'); return; }
   const hurtP = (d, txt, kind) => {
     if (b.weak > 0) d = Math.max(1, Math.round(d / 2));
     const nh = Math.max(0, b.p.hp - d); b.p.hp = nh;
@@ -1147,25 +1162,25 @@ function enemyTurn(steps) {
   const roll = Math.random(), low = e.hp <= e.max * 0.7;
   if (low && (!e.squirted || roll < 0.3)) {
     e.squirted = true;
-    steps.push({ t: 'El Arañito usa Schizzo!', f: () => addFx('squirt', 'e') }, 'La ragnatela è troppo liquida: cade a metà strada. Splat.', 'El Arañito: «...Era un colpo di avvertimento.»');
+    steps.push({ t: '¡El Arañito usa Chorrito!', f: () => addFx('squirt', 'e') }, 'La telaraña está demasiado líquida: se cae a mitad de camino. Plaf.', 'El Arañito: «...Era un disparo de advertencia.»');
   } else if (roll < 0.3) {
     let k; do k = rnd(0, INSULTI.length - 1); while (k === e.lastIns); e.lastIns = k;
-    steps.push({ t: 'El Arañito usa Insulto!', f: () => addFx('insult', 'e') }, INSULTI[k]); hurtP(rnd(1, 3), 'Andrea ci resta male: perde # PV.', 'hit');
+    steps.push({ t: '¡El Arañito usa Insulto!', f: () => addFx('insult', 'e') }, INSULTI[k]); hurtP(rnd(1, 3), 'A Andrea le sienta fatal: pierde # PS.', 'hit');
   } else if (roll < 0.65) {
-    steps.push({ t: 'El Arañito usa Ragnatela!', f: () => addFx('webshot', 'e') }); hurtP(rnd(3, 5), 'Andrea resta appiccicata! Perde # PV.', 'web');
+    steps.push({ t: '¡El Arañito usa Telaraña!', f: () => addFx('webshot', 'e') }); hurtP(rnd(3, 5), '¡Andrea se queda pegada! Pierde # PS.', 'web');
   } else {
     const [nome, col] = LATTINE[rnd(0, LATTINE.length - 1)];
-    steps.push({ t: 'El Arañito usa Lancio di lattina!', f: () => { b.can = col; addFx('can', 'e'); } }, `Lancia ${nome}!`);
-    if (Math.random() < 0.2) steps.push('Andrea la schiva con un saltello!'); else hurtP(rnd(4, 6), 'Tonk! Andrea perde # PV.', 'hit');
+    steps.push({ t: '¡El Arañito usa Lanzamiento de lata!', f: () => { b.can = col; addFx('can', 'e'); } }, `¡Lanza ${nome}!`);
+    if (Math.random() < 0.2) steps.push('¡Andrea la esquiva de un saltito!'); else hurtP(rnd(4, 6), '¡Clonk! Andrea pierde # PS.', 'hit');
   }
-  if (b.weak > 0) { b.weak--; if (!b.weak) steps.push('Lo sguardo deciso di Andrea non fa più effetto.'); }
+  if (b.weak > 0) { b.weak--; if (!b.weak) steps.push('A El Arañito ya se le ha pasado el disgusto.'); }
 }
 function endBattle(won) {
   battle.on = false; bt.classList.remove('on'); cv.classList.remove('fight'); bmsg.classList.remove('on'); bmenu.classList.remove('on');
-  if (won) { quest.stage = 4; say(['Hai sconfitto El Arañito, il Protettore del Lago!', 'Ora puoi tornare a casa: hai la chiave!']); }
+  if (won) { quest.stage = 4; say(['¡Has vencido a El Arañito, el Protector del Lago!', 'Ya puedes volver a casa: ¡tienes la llave!']); }
   else {
     Object.assign(player, { x: 3, y: 14, tx: 3, ty: 14, px: 48, py: 224, dir: 'down', moving: false, prog: 0 });
-    say(['Andrea si è riposata un po\' a casa.', 'Manolo ti ha dato un altro churro: riprova quando vuoi!']);
+    say(['Andrea ha descansado un rato en casa.', 'Manolo te ha dado otro churro: ¡inténtalo cuando quieras!']);
   }
 }
 function tickBattle(dt) {
@@ -1337,7 +1352,7 @@ function start(saved) {
     Object.assign(player, { x: saved.x, y: saved.y, tx: saved.x, ty: saved.y, px: saved.x * TS, py: saved.y * TS, dir: saved.dir || 'down' });
     quest.stage = Math.min(5, saved.stage | 0);
   } else {
-    say(['¡Bienvenida, Andrea!', 'Questa è Laguna de Duero... o quasi!', 'Qualcuno nasconde un segreto... Segui la freccia gialla!', 'Croce per camminare, A o B per parlare. Tieni premuto B per correre.']);
+    say(['¡Bienvenida, Andrea!', 'Esto es Laguna de Duero... ¡o casi!', 'Alguien esconde un secreto... ¡Sigue la flecha amarilla!', 'Cruceta para andar, A o B para hablar. Mantén pulsado B para correr.']);
   }
   window.claude?.hot?.snapshot?.(() => ({ v: 5, x: player.x, y: player.y, dir: player.dir, stage: quest.stage }));
   let last = performance.now();
