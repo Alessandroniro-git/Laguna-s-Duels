@@ -16,4 +16,4 @@ Un piccolo gioco in pixel art da giocare sul telefono.
 Dopo la prima apertura funziona anche senza internet.
 
 ## Aggiornare il gioco
-Carica il nuovo `index.html` al posto del vecchio e, in `sw.js`, cambia `laguna-quest-v4` in `laguna-quest-v5` (poi v6, ecc.): così i telefoni scaricano la versione nuova.
+Carica il nuovo `index.html` al posto del vecchio e, in `sw.js`, cambia `laguna-quest-v5` in `laguna-quest-v6` (poi v7, ecc.): così i telefoni scaricano la versione nuova.

@@ -1198,7 +1198,7 @@ function enemyTurn(steps) {
 }
 function endBattle(won) {
   battle.on = false; bt.classList.remove('on'); cv.classList.remove('fight'); bmsg.classList.remove('on'); bmenu.classList.remove('on');
-  if (won) { quest.stage = 4; say(['¡Has vencido a El Arañito, el Protector del Lago!', 'Ya puedes volver a casa: ¡tienes la llave!']); }
+  if (won) { quest.stage = 4; say(['¡Has vencido a El Arañito, el Protector del Lago!', '★ ¡Premio sorpresa! ★', '¡Feliz cumpleaños, Andrea! Tu regalo es... ¡una clase de cerámica!', 'Espero que te guste hacer cerámica... ¡Mira tu correo!', 'Ya puedes volver a casa: ¡tienes la llave!']); }
   else {
     Object.assign(player, { x: 3, y: 14, tx: 3, ty: 14, px: 48, py: 224, dir: 'down', moving: false, prog: 0 });
     say(['Andrea ha descansado un rato en casa.', 'Manolo te ha dado otro churro: ¡inténtalo cuando quieras!']);
