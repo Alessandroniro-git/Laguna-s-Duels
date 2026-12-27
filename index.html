@@ -21,7 +21,16 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--bg);font:16px/1.4 "Pixelify Sans",system-ui,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:flex;justify-content:center}
+#loader{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:linear-gradient(#c3b0f2,#9a82dc);color:#2b2540;transition:opacity .5s}
+#loader.out{opacity:0;pointer-events:none}
+.ld-title{font-size:40px;font-weight:700;letter-spacing:1px;color:#fff;text-shadow:3px 3px 0 #3b2f5c}.ld-title b{color:#ffd3e0}
+#ldc{width:96px;height:144px;image-rendering:pixelated;filter:drop-shadow(0 6px 0 #0002)}
+.ld-bar{width:200px;height:14px;border:3px solid #3b2f5c;border-radius:8px;background:#f6f1ff;overflow:hidden}
+.ld-bar i{display:block;height:100%;width:0;background:#f46f8f;animation:ldfill 2s ease-out forwards}
+@keyframes ldfill{to{width:100%}}
+.ld-tip{font-size:15px;color:#3b2f5c;text-align:center;max-width:80%;min-height:2.8em}
+@media(prefers-reduced-motion:reduce){.ld-bar i{animation:none;width:100%}}
+body{margin:0;font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"calt" 0,"dlig" 0,"rlig" 0;background:var(--bg);font:16px/1.4 "Pixelify Sans",system-ui,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:flex;justify-content:center}
 .console{width:min(100vw,460px);height:100dvh;background:linear-gradient(160deg,#c8b6f6,var(--body) 40%,var(--bodyD));padding:calc(12px + env(safe-area-inset-top)) 13px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
 @media(min-width:461px){.console{border-radius:32px;height:min(100dvh - 24px,900px);margin-top:12px;box-shadow:0 18px 40px #0003}}
 .bezel{background:var(--bezel);border-radius:18px 18px 18px 18px;padding:10px 10px 5px;width:min(100%,calc((100dvh - 315px) + 20px));margin:0 auto;box-shadow:inset 0 -3px 0 #0004}
@@ -78,6 +87,12 @@ canvas.fight{filter:saturate(.92)}
 </style>
 </head>
 <body>
+<div id="loader" role="status" aria-label="Cargando">
+  <div class="ld-title">Laguna <b>Quest</b></div>
+  <canvas id="ldc" width="16" height="24"></canvas>
+  <div class="ld-bar"><i></i></div>
+  <div class="ld-tip" id="ldtip">Cargando...</div>
+</div>
 <div class="console">
   <div class="bezel">
     <div class="screen">
@@ -109,6 +124,8 @@ canvas.fight{filter:saturate(.92)}
 {
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const VW = 224, VH = 224, TS = 16;
+// il font unisce «fi»/«fl» in un glifo che sembra una «A»: un separatore invisibile lo evita
+const noLig = s => String(s).replace(/f(?=[il])/g, 'f\u200C');
 
 /* ================= MAPPA: un paese ispirato a Laguna de Duero =================
  Terreno (G): . prato  , erba alta  : piazza in pietra  - marciapiede  # strada  z strisce (orizz.)  Z strisce (vert.)
@@ -608,7 +625,7 @@ const npcs = [
   mk({ x: 11, y: 8, name: 'Doña Rosario', kind: 'person', style: 'bun', hair: '#c9c4bf', skin: '#ecc9ae', top: '#7a5a7a', legs: '#4a4658', skirt: true, shoe: '#3a3036', glasses: true,
        talks: [['¡Hola, Andrea!', '¿Has visto las cigüeñas del campanario?'], ['Las cigüeñas llevan treinta años anidando en el campanario.', 'Y ni siquiera pagan el IBI. Qué suerte tienen.'], ['Mi nieto dice que es influencer.', 'Yo lo llamo parado con aro de luz.'], ['El domingo hay fiesta en la plaza.', '¡No faltes!'], ['El cura dice que la misa dura una hora.', 'El cura dice muchas cosas.']] }),
   mk({ x: 29, y: 10, name: 'Chema', kind: 'person', style: 'short', hair: '#3a2a22', skin: '#e2b896', top: '#3f6b4a', legs: '#4d6a92', shoe: '#e6e2d8', wander: true,
-       talks: [['¡Buenas, Andrea!', '¡Qué día tan bueno hace en la Plaza Mayor!'], ['Estoy montando una startup.', 'Una app que te dice qué bar está abierto. Están todos abiertos. Pero con la app.'], ['Doy vueltas a la fuente para mis vídeos.', 'Veintidós vueltas, cero likes.'], ['¡Corre con B, que se llega antes!']] }),
+       talks: [['¡Buenas, Andrea!', '¡Qué día tan bueno hace en la Plaza Mayor!'], ['Estoy montando una startup.', 'Una app que te dice qué bar está abierto. Están todos abiertos. Pero con la app.'], ['¡SÚBELE LA RADIO, CANTA TU CANCIÓN!'], ['¡Corre con B, que se llega antes!']] }),
   mk({ x: 48, y: 10, name: 'Manolo', kind: 'person', style: 'bald', hair: '#8a8580', skin: '#e8c2a2', top: '#efeae0', legs: '#2f2a33', shoe: '#2f2a33', apron: true, mustache: true,
        talks: [['¡Bienvenida, Andrea!', '¿Un chocolate con churros?'], ['¿El secreto de los churros?', 'Mucho azúcar y un médico de cabecera comprensivo.'], ['El café ha vuelto a subir.', 'Culpa de la inflación. Y de mi moto nueva.'], ['¡El pan de la panadería de al lado aún está caliente!'], ['He puesto wifi gratis en el bar.', 'La contraseña es "consumición obligatoria".']] }),
   mk({ x: 49, y: 40, dir: 'right', name: 'Paco', kind: 'person', style: 'cap', hair: '#6b5a4a', cap: '#3f5a7a', skin: '#d9a982', top: '#6b7a4a', legs: '#6e5a44', shoe: '#3a3036', mustache: true, fishing: true,
@@ -945,6 +962,7 @@ function update(dt) {
 const dlgEl = document.getElementById('dlg'), whoEl = document.getElementById('who'), txtEl = document.getElementById('txt');
 const dlg = { open: false, pages: [], i: 0, shown: 0, npc: null, after: null };
 function say(pages, who, npc, after) {
+  pages = pages.map(noLig);
   Object.assign(dlg, { open: true, pages, i: 0, shown: 0, npc, after });
   whoEl.textContent = who || ''; txtEl.textContent = '';
   dlgEl.classList.add('on'); dlgEl.classList.remove('done');
@@ -1003,7 +1021,7 @@ let goalShown = -1, doneTimer = 0;
 function updateGoal(dt) {
   goalEl.classList.toggle('off', battle.on);
   const g = GOALS[quest.stage];
-  if (goalShown !== quest.stage) { goalShown = quest.stage; goalEl.querySelector('span').textContent = g.t; goalEl.classList.add('on', 'pop'); setTimeout(() => goalEl.classList.remove('pop'), 600); doneTimer = 6; }
+  if (goalShown !== quest.stage) { goalShown = quest.stage; goalEl.querySelector('span').textContent = noLig(g.t); goalEl.classList.add('on', 'pop'); setTimeout(() => goalEl.classList.remove('pop'), 600); doneTimer = 6; }
   if (g.done && (doneTimer -= dt) < 0) goalEl.classList.remove('on');
 }
 function goalTarget() {
@@ -1104,7 +1122,7 @@ function nextMsg() {
   if (!it) { const t = battle.then; battle.then = null; return t && t(); }
   const o = typeof it === 'string' ? { t: it } : it;
   if (o.f) o.f();
-  bmsg.textContent = o.t; bmsg.classList.add('on');
+  bmsg.textContent = noLig(o.t); bmsg.classList.add('on');
 }
 function battleA() {
   if (battle.phase === 'msg') nextMsg();
@@ -1117,7 +1135,7 @@ function menu() {
   bmenu.innerHTML = labels.map((l, i) => `<button data-i="${i}" class="${i === battle.sel ? 'sel' : ''}" ${(i === 3 && !battle.snacks) || (i === 4 && !battle.churro) ? 'disabled' : ''}>${l}</button>`).join('');
   bmenu.classList.add('on');
 }
-function setSel(i) { battle.sel = i; bmenu.querySelectorAll('button').forEach((b, k) => b.classList.toggle('sel', k === i)); bmsg.textContent = MOVES[i].info; }
+function setSel(i) { battle.sel = i; bmenu.querySelectorAll('button').forEach((b, k) => b.classList.toggle('sel', k === i)); bmsg.textContent = noLig(MOVES[i].info); }
 bmenu.addEventListener('pointerdown', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   e.preventDefault(); buzz(); choose(+b.dataset.i);
@@ -1363,6 +1381,26 @@ function start(saved) {
   };
   requestAnimationFrame(loop);
 }
+/* schermata di caricamento */
+(() => {
+  const el = document.getElementById('loader'), lc = document.getElementById('ldc').getContext('2d');
+  const tips = ['Sacando brillo a las cigüeñas...', 'Despertando a Paco...', 'Friendo los churros de Manolo...', 'Cosiendo el disfraz de El Arañito...', 'Aparcando en doble fila...'];
+  document.getElementById('ldtip').textContent = noLig(tips[Math.floor(Math.random() * tips.length)]);
+  let f = 0;
+  const draw = () => {
+    lc.clearRect(0, 0, 16, 24);
+    const a = f % 2 ? 1 : 0, b = f % 2 ? 0 : 1, L = ANDREA_COL.S, N = '#7a4a2c';
+    const px = (x, y, w, hh, c) => { lc.fillStyle = c; lc.fillRect(x, y, w, hh); };
+    px(5, 20, 2, 3 - a, L); px(9, 20, 2, 3 - b, L); px(5, 23 - a, 2, 1, N); px(9, 23 - b, 2, 1, N);
+    ANDREA.down.forEach((row, j) => [...row].forEach((ch, i) => { if (ch !== '.') px(i, j, 1, 1, ANDREA_COL[ch]); }));
+    px(6, 6, 1, 1, '#fff'); px(9, 6, 1, 1, '#fff');
+  };
+  draw(); const iv = setInterval(() => { f++; draw(); }, 260);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  Promise.all([wait(2100), (document.fonts ? document.fonts.ready : Promise.resolve()).catch(() => {})]).then(() => {
+    el.classList.add('out'); setTimeout(() => { clearInterval(iv); el.remove(); }, 600);
+  });
+})();
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 </script>
